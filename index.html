@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz cumpleaños, mi Giagiane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rosa-1:#ffe4ec;
+    --rosa-2:#ffc2d4;
+    --rosa-3:#ff8fab;
+    --vino:#a4133c;
+    --liston:#e05780;
+    --liston-claro:#ff9ebb;
+    --papel:#fffaf5;
+    --texto:#5c1a33;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Quicksand',sans-serif;
+    color:var(--texto);
+    background:var(--rosa-1);
+    overflow-x:hidden;
+  }
+
+  /* ---------- PORTADA ---------- */
+  .portada{
+    position:relative;
+    min-height:100vh;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 20% 20%, #fff 0, transparent 40%),
+      radial-gradient(circle at 80% 80%, var(--rosa-2) 0, transparent 50%),
+      linear-gradient(160deg,var(--rosa-1),var(--rosa-2));
+  }
+
+  /* Listón con fotos colgando */
+  .tira{
+    position:relative;
+    height:230px;
+    width:100%;
+    overflow:hidden;
+    flex-shrink:0;
+  }
+  .carril{
+    position:absolute;inset:0;
+    display:flex;
+    width:max-content;
+    animation:deslizar 60s linear infinite;
+  }
+  .tira.abajo .carril{animation-duration:75s;animation-direction:reverse}
+  .grupo{
+    position:relative;
+    display:flex;
+    gap:38px;
+    padding:0 19px;
+  }
+  /* el listón ondulado */
+  .grupo::before{
+    content:"";
+    position:absolute;
+    left:0;right:0;top:18px;
+    height:34px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='34' viewBox='0 0 200 34'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ff9ebb'/%3E%3Cstop offset='.5' stop-color='%23e05780'/%3E%3Cstop offset='1' stop-color='%23b8325e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 10 Q50 0 100 10 T200 10 V24 Q150 34 100 24 T0 24Z' fill='url(%23g)'/%3E%3Cpath d='M0 14 Q50 4 100 14 T200 14' stroke='%23ffd6e2' stroke-width='1.2' fill='none' opacity='.8'/%3E%3C/svg%3E") repeat-x;
+    filter:drop-shadow(0 4px 4px rgba(120,20,60,.25));
+    z-index:2;
+  }
+  .marco{
+    position:relative;
+    margin-top:34px;
+    width:130px;
+    background:var(--papel);
+    padding:8px 8px 26px;
+    box-shadow:0 8px 18px rgba(120,20,60,.25);
+    transform-origin:top center;
+    animation:mecer 4s ease-in-out infinite;
+    z-index:1;
+  }
+  .marco:nth-child(2n){animation-delay:-1.3s;margin-top:44px}
+  .marco:nth-child(3n){animation-delay:-2.6s;margin-top:38px}
+  /* pinza */
+  .marco::before{
+    content:"";
+    position:absolute;
+    top:-14px;left:50%;
+    width:12px;height:26px;
+    margin-left:-6px;
+    background:linear-gradient(90deg,#d9a066,#f3c98b,#d9a066);
+    border-radius:3px;
+    box-shadow:0 2px 3px rgba(0,0,0,.2);
+    z-index:3;
+  }
+  .marco img,.marco .ph{
+    display:block;width:100%;aspect-ratio:1/1;object-fit:cover;
+  }
+  .marco figcaption{
+    position:absolute;left:0;right:0;bottom:4px;
+    text-align:center;
+    font-family:'Caveat',cursive;
+    font-size:15px;
+    color:var(--vino);
+  }
+
+  @keyframes deslizar{to{transform:translateX(-50%)}}
+  @keyframes mecer{
+    0%,100%{rotate:-4deg}
+    50%{rotate:4deg}
+  }
+
+  /* Placeholder de fotos (mientras no hay fotos reales) */
+  .ph{
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Caveat',cursive;font-size:22px;color:#fff;
+    text-shadow:0 1px 2px rgba(0,0,0,.25);
+  }
+
+  /* Título */
+  .titulo{
+    position:relative;
+    z-index:5;
+    text-align:center;
+    padding:10px 16px;
+  }
+  .titulo h1{
+    font-family:'Great Vibes',cursive;
+    font-weight:400;
+    line-height:1;
+    color:var(--vino);
+    text-shadow:0 2px 0 #fff, 0 6px 18px rgba(164,19,60,.25);
+  }
+  .titulo .l1{display:block;font-size:clamp(48px,9vw,110px);animation:entrar 1.2s ease both}
+  .titulo .l2{display:block;font-size:clamp(40px,7.5vw,92px);margin-top:.1em;animation:entrar 1.2s .5s ease both}
+  .titulo .corona{font-size:clamp(28px,5vw,48px);display:block;animation:entrar 1s .1s ease both}
+  .btn-bajar{
+    display:inline-block;
+    margin-top:22px;
+    padding:12px 26px;
+    border-radius:999px;
+    background:var(--vino);
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    box-shadow:0 6px 16px rgba(164,19,60,.35);
+    animation:entrar 1s 1.1s ease both, latir 2s 2.2s ease-in-out infinite;
+  }
+  @keyframes entrar{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:none}}
+  @keyframes latir{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+  /* Corazones flotando */
+  .corazones{position:absolute;inset:0;pointer-events:none;z-index:4}
+  .corazones span{
+    position:absolute;bottom:-30px;
+    color:var(--rosa-3);
+    opacity:.7;
+    animation:subir linear infinite;
+  }
+  @keyframes subir{
+    to{transform:translateY(-110vh) rotate(25deg);opacity:0}
+  }
+
+  /* ---------- CARRUSEL ---------- */
+  .recuerdos{
+    padding:70px 16px 80px;
+    background:linear-gradient(180deg,var(--rosa-2),var(--rosa-1));
+    text-align:center;
+  }
+  .recuerdos h2{
+    font-family:'Great Vibes',cursive;
+    font-weight:400;
+    font-size:clamp(40px,6vw,64px);
+    color:var(--vino);
+    margin-bottom:28px;
+  }
+  .carrusel{
+    position:relative;
+    max-width:560px;
+    margin:0 auto;
+  }
+  .ventana{overflow:hidden;padding:10px 0 20px}
+  .pista{
+    display:flex;
+    transition:transform .6s cubic-bezier(.65,0,.35,1);
+  }
+  .slide{
+    flex:0 0 100%;
+    padding:0 24px;
+  }
+  .polaroid{
+    background:var(--papel);
+    padding:14px 14px 18px;
+    box-shadow:0 14px 30px rgba(120,20,60,.25);
+    transform:rotate(-1.5deg);
+  }
+  .slide:nth-child(2n) .polaroid{transform:rotate(1.5deg)}
+  .polaroid img,.polaroid .ph{
+    width:100%;aspect-ratio:4/5;object-fit:cover;display:block;
+  }
+  /* fotos reales: se ven completas, sean verticales u horizontales */
+  .polaroid img{
+    aspect-ratio:auto;
+    height:min(62vh,560px);
+    object-fit:contain;
+    background:var(--papel);
+  }
+  .polaroid .ph{font-size:40px}
+  .polaroid p{
+    font-family:'Caveat',cursive;
+    font-size:26px;
+    color:var(--vino);
+    margin-top:12px;
+    min-height:1.3em;
+  }
+  .flecha{
+    position:absolute;top:45%;
+    width:46px;height:46px;border-radius:50%;
+    border:none;cursor:pointer;
+    background:#fff;color:var(--vino);
+    font-size:22px;
+    box-shadow:0 4px 12px rgba(120,20,60,.25);
+    z-index:2;
+  }
+  .flecha.izq{left:-8px}
+  .flecha.der{right:-8px}
+  .puntos{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .puntos button{
+    width:10px;height:10px;border-radius:50%;
+    border:none;background:var(--rosa-3);opacity:.4;cursor:pointer;
+    transition:.3s;
+  }
+  .puntos button.activo{opacity:1;width:26px;border-radius:6px;background:var(--vino)}
+
+  .btn-bajar{border:none;cursor:pointer;font-family:inherit;font-size:16px}
+
+  /* ---------- CARTA (POPUP) ---------- */
+  .modal{
+    position:fixed;inset:0;z-index:50;
+    display:flex;align-items:center;justify-content:center;
+    padding:16px;
+    background:rgba(92,26,51,.55);
+    backdrop-filter:blur(4px);
+    opacity:0;pointer-events:none;
+    transition:opacity .4s ease;
+  }
+  .modal.abierto{opacity:1;pointer-events:auto}
+  .sobre{
+    width:100%;max-width:600px;
+    max-height:calc(100svh - 32px);
+    overflow-y:auto;
+    padding-top:32px;
+    transform:translateY(40px) scale(.9);
+    transition:transform .6s cubic-bezier(.2,.9,.3,1.2);
+  }
+  .modal.abierto .sobre{transform:none}
+  .carta{
+    position:relative;
+    background:
+      repeating-linear-gradient(transparent 0 33px, #f6d5df 33px 34px),
+      var(--papel);
+    padding:46px 28px 30px;
+    border-radius:8px;
+    border-top:10px solid var(--liston);
+    box-shadow:0 20px 50px rgba(0,0,0,.35);
+    font-family:'Caveat',cursive;
+    font-size:24px;
+    line-height:34px;
+    color:var(--texto);
+    text-align:left;
+  }
+  .carta::before{
+    content:"💌";
+    position:absolute;top:-28px;left:50%;
+    transform:translateX(-50%);
+    font-size:40px;
+  }
+  .carta p+p{margin-top:12px}
+  .carta .firma{margin-top:22px;text-align:right;color:var(--vino);font-size:30px}
+  .btn-fotos{display:block;margin:26px auto 0;animation:none}
+
+  .cierre{
+    padding:40px 16px 60px;
+    text-align:center;
+    background:var(--rosa-1);
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(32px,5vw,48px);
+    color:var(--vino);
+  }
+
+  /* Botón de música */
+  .btn-musica{
+    position:fixed;right:16px;bottom:16px;z-index:40;
+    width:48px;height:48px;border-radius:50%;
+    border:none;cursor:pointer;
+    background:var(--vino);color:#fff;font-size:22px;
+    box-shadow:0 6px 16px rgba(164,19,60,.4);
+  }
+  .btn-musica.sonando{animation:girar 4s linear infinite}
+  .btn-musica.pausa{opacity:.6}
+  @keyframes girar{to{transform:rotate(360deg)}}
+
+  @media (max-width:600px){
+    .carta{font-size:21px;line-height:30px;padding:40px 20px 26px;
+      background:repeating-linear-gradient(transparent 0 29px,#f6d5df 29px 30px),var(--papel)}
+  }
+
+  @media (max-width:600px){
+    .tira{height:180px}
+    .marco{width:100px;padding:6px 6px 22px}
+    .marco figcaption{font-size:13px}
+    .grupo{gap:26px}
+    .flecha{width:38px;height:38px;font-size:18px}
+    .flecha.izq{left:-4px}.flecha.der{right:-4px}
+    .slide{padding:0 14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .carril,.marco,.corazones span{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<section class="portada">
+  <div class="tira arriba"><div class="carril" id="carrilArriba"></div></div>
+
+  <div class="titulo">
+    <h1>
+      <span class="corona">👑</span>
+      <span class="l1">Feliz cumpleaños</span>
+      <span class="l2">mi Giagiane</span>
+    </h1>
+    <button class="btn-bajar" id="abrirCarta">Tengo algo para ti 💌</button>
+  </div>
+
+  <div class="tira abajo"><div class="carril" id="carrilAbajo"></div></div>
+  <div class="corazones" id="corazones"></div>
+</section>
+
+<section class="recuerdos" id="recuerdos">
+  <h2>Nuestros recuerdos</h2>
+  <div class="carrusel">
+    <button class="flecha izq" id="prev" aria-label="Anterior">‹</button>
+    <div class="ventana"><div class="pista" id="pista"></div></div>
+    <button class="flecha der" id="next" aria-label="Siguiente">›</button>
+  </div>
+  <div class="puntos" id="puntos"></div>
+</section>
+
+<footer class="cierre">
+  <p>Feliz cumpleaños Godi, te amo ♥</p>
+</footer>
+
+<!-- Carta en popup -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="sobre" id="sobre">
+    <div class="carta" role="dialog" aria-label="Carta">
+      <p>Sé que estamos lejos, pero quería decirte la excelente mujer y persona que eres. Nunca he estado más orgulloso de saber que estás aquí conmigo, y cada momento a tu lado me llena de esperanza; eso es lo que irradias como persona.</p>
+      <p>Nunca dudaría en ir y volver por ti, luchar, correr, porque sé que estoy yendo a un lugar seguro, estoy yendo a mi casita.</p>
+      <p>En este onomástico quiero decirte que disfrutes la vida, que disfrutes lo que tenemos y que nunca des por vencidos tus sueños, porque eres una persona muy excepcional. Desde el momento en que te vi lo reconocí, y eso me encanta.</p>
+      <p>Siempre estaré para ti, daría todo por ti ¡y lo haré! ¡No olvides quién eres!</p>
+      <p class="firma">Feliz cumpleaños Godi,<br>te amo ♥</p>
+      <button class="btn-bajar btn-fotos" id="cerrarCarta">Ver nuestros recuerdos ♥</button>
+    </div>
+  </div>
+</div>
+
+<!-- Música: pon el archivo en musica/cancion.mp3 -->
+<audio id="musica" src="musica/cancion.mp3" loop preload="auto"></audio>
+<button class="btn-musica" id="btnMusica" aria-label="Pausar o reproducir música" hidden>♫</button>
+
+<script>
+  /* =====================================================
+     EDITA AQUÍ: pon tus fotos en la carpeta /fotos
+     y escribe un texto corto para cada una.
+     ===================================================== */
+  const FOTOS = [
+    { src: "fotos/01.jpg", texto: "Nuestra primera cita" },
+    { src: "fotos/02.jpg", texto: "Ese viaje inolvidable" },
+    { src: "fotos/03.jpg", texto: "Tu sonrisa favorita" },
+    { src: "fotos/04.jpg", texto: "Un día cualquiera, contigo" },
+    { src: "fotos/05.jpg", texto: "Risas sin fin" },
+    { src: "fotos/06.jpg", texto: "Mi lugar favorito" },
+    { src: "fotos/07.jpg", texto: "Aventuras juntos" },
+    { src: "fotos/08.jpg", texto: "Siempre tú" },
+    { src: "fotos/09.jpg", texto: "Momentos simples" },
+    { src: "fotos/10.jpg", texto: "Te elegiría otra vez" },
+    { src: "fotos/11.jpg", texto: "Lo mejor de mi año" },
+    { src: "fotos/12.jpg", texto: "Feliz cumple, mi amor" },
+  ];
+
+  const COLORES = ["#ff8fab","#fb6f92","#e05780","#c9184a","#ff99c8","#f4a6c0"];
+
+  // Crea una imagen; si la foto aún no existe, muestra un recuadro de ejemplo
+  function crearImg(foto, i){
+    const img = new Image();
+    img.src = foto.src;
+    img.alt = foto.texto || "";
+    img.loading = "lazy";
+    img.onerror = () => {
+      const ph = document.createElement("div");
+      ph.className = "ph";
+      ph.style.background = `linear-gradient(135deg, ${COLORES[i % COLORES.length]}, ${COLORES[(i+2) % COLORES.length]})`;
+      ph.textContent = "Foto " + (i + 1);
+      img.replaceWith(ph);
+    };
+    return img;
+  }
+
+  // Listones con fotos enmarcadas
+  function llenarTira(carril, desfase){
+    for (let copia = 0; copia < 2; copia++){
+      const grupo = document.createElement("div");
+      grupo.className = "grupo";
+      const orden = FOTOS.map((f, i) => ({ f, i }));
+      const rotadas = orden.slice(desfase).concat(orden.slice(0, desfase));
+      rotadas.forEach(({ f, i }) => {
+        const fig = document.createElement("figure");
+        fig.className = "marco";
+        fig.appendChild(crearImg(f, i));
+        const cap = document.createElement("figcaption");
+        cap.textContent = "♥";
+        fig.appendChild(cap);
+        grupo.appendChild(fig);
+      });
+      carril.appendChild(grupo);
+    }
+  }
+  llenarTira(document.getElementById("carrilArriba"), 0);
+  llenarTira(document.getElementById("carrilAbajo"), Math.floor(FOTOS.length / 2));
+
+  // Corazones flotando
+  const zonaCorazones = document.getElementById("corazones");
+  for (let i = 0; i < 18; i++){
+    const s = document.createElement("span");
+    s.textContent = "♥";
+    s.style.left = Math.random() * 100 + "%";
+    s.style.fontSize = 12 + Math.random() * 22 + "px";
+    s.style.animationDuration = 8 + Math.random() * 10 + "s";
+    s.style.animationDelay = -Math.random() * 15 + "s";
+    zonaCorazones.appendChild(s);
+  }
+
+  // Carrusel
+  const pista = document.getElementById("pista");
+  const puntos = document.getElementById("puntos");
+  FOTOS.forEach((f, i) => {
+    const slide = document.createElement("div");
+    slide.className = "slide";
+    const pol = document.createElement("div");
+    pol.className = "polaroid";
+    pol.appendChild(crearImg(f, i));
+    const p = document.createElement("p");
+    p.textContent = f.texto || "";
+    pol.appendChild(p);
+    slide.appendChild(pol);
+    pista.appendChild(slide);
+
+    const b = document.createElement("button");
+    b.setAttribute("aria-label", "Ir a la foto " + (i + 1));
+    b.onclick = () => { ir(i); reiniciar(); };
+    puntos.appendChild(b);
+  });
+
+  let actual = 0, timer;
+  function ir(n){
+    actual = (n + FOTOS.length) % FOTOS.length;
+    pista.style.transform = `translateX(-${actual * 100}%)`;
+    [...puntos.children].forEach((b, i) => b.classList.toggle("activo", i === actual));
+  }
+  function reiniciar(){
+    clearInterval(timer);
+    timer = setInterval(() => ir(actual + 1), 4500);
+  }
+  document.getElementById("prev").onclick = () => { ir(actual - 1); reiniciar(); };
+  document.getElementById("next").onclick = () => { ir(actual + 1); reiniciar(); };
+
+  // Deslizar con el dedo en el celular
+  let x0 = null;
+  pista.addEventListener("touchstart", e => x0 = e.touches[0].clientX, { passive: true });
+  pista.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40){ ir(actual + (dx < 0 ? 1 : -1)); reiniciar(); }
+    x0 = null;
+  });
+
+  ir(0);
+  reiniciar();
+
+  // Carta en popup + música
+  const modal = document.getElementById("modal");
+  const musica = document.getElementById("musica");
+  const btnMusica = document.getElementById("btnMusica");
+
+  function actualizarBotonMusica(){
+    btnMusica.classList.toggle("sonando", !musica.paused);
+    btnMusica.classList.toggle("pausa", musica.paused);
+  }
+  function tocarMusica(){
+    musica.volume = 0.6;
+    musica.play().then(() => { btnMusica.hidden = false; actualizarBotonMusica(); })
+                 .catch(() => {}); // si no hay archivo de música, no pasa nada
+  }
+  btnMusica.onclick = () => {
+    musica.paused ? musica.play() : musica.pause();
+    actualizarBotonMusica();
+  };
+
+  document.getElementById("abrirCarta").onclick = () => {
+    modal.classList.add("abierto");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    if (musica.paused) tocarMusica();
+  };
+  function cerrarCarta(){
+    modal.classList.remove("abierto");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    document.getElementById("recuerdos").scrollIntoView({ behavior: "smooth" });
+  }
+  document.getElementById("cerrarCarta").onclick = cerrarCarta;
+  modal.addEventListener("click", e => { if (e.target === modal) cerrarCarta(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("abierto")) cerrarCarta(); });
+</script>
+</body>
+</html>
